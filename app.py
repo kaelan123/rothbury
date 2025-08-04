@@ -217,5 +217,3 @@ if st.button("Calculate Premiums"):
         grand_total = round(total + bi_total + liability_premium)
         st.markdown("### 🧾 Total Scheme Premium")
         st.markdown(f"- **Grand Total Premium Payable:** ${grand_total}")
-
-        ")
