@@ -218,42 +218,4 @@ if st.button("Calculate Premiums"):
         st.markdown("### 🧾 Total Scheme Premium")
         st.markdown(f"- **Grand Total Premium Payable:** ${grand_total}")
 
-        # PDF/Export Options
-        import io
-from fpdf import FPDF
-
-        pdf = FPDF()
-        pdf.add_page()
-        pdf.set_font("Arial", size=12)
-        pdf.cell(200, 10, txt="Hair & Beauty Insurance Scheme - Premium Summary", ln=True, align='C')
-        pdf.ln(10)
-        pdf.multi_cell(0, 10, txt=f"Location: {region}
-Building Age Band: {build_year_band}
-Sole Trader: {'Yes' if sole_trader else 'No'}")
-        pdf.ln(4)
-        pdf.multi_cell(0, 10, txt=f"Material Damage Premium: ${round(total)}
- - Company Premium: ${round(cp)}
- - Natural Disaster Premium: ${round(nd)}")
-        pdf.multi_cell(0, 10, txt=f"Business Interruption Premium: ${round(bi_total)}
- - Company Premium: ${round(bi_cp)}
- - Natural Disaster Premium: ${round(bi_nd)}")
-        pdf.multi_cell(0, 10, txt=f"Liability Premium: ${round(liability_premium)}")
-        pdf.multi_cell(0, 10, txt=f"Total Scheme Premium: ${grand_total}")
-        pdf_output = io.BytesIO()
-        pdf.output(pdf_output)
-        pdf_output.seek(0)
-
-        st.download_button(
-            label="📄 Download PDF Summary",
-            data=pdf_output,
-            file_name="HairBeautyPremiumSummary.pdf",
-            mime="application/pdf",
-            help="Download a copy of this summary for recordkeeping or client presentation."
-        )
-
-        with st.expander("📧 Send Summary via Email (Coming Soon)"):
-            st.text_input("Enter recipient email address")
-            st.button("Send Email", disabled=True)
-
-        with st.expander("🔐 Broker-Only Information"):
-            st.caption("This area is for broker use only. Contains internal commentary, referral logic, or margin notes. (To be enabled in next update.)")
+        ")
